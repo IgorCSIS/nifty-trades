@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review | Review Ask sample</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071811">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing">
+<main>
+  <article>
+    <img src="img/mark.svg" alt="" width="76" height="76">
+    <h1 id="title">Thanks for choosing East County Comfort.</h1>
+    <p id="body">If you have a minute, an honest Google review helps your neighbors find a local shop they can trust.</p>
+    <button class="key" id="go" type="button"><span>Leave a Google review</span></button>
+    <p id="note" role="status"></p>
+    <p class="fine">This page collects nothing. No forms, no cookies, no tracking.</p>
+  </article>
+  <p class="back"><a href="index.html#try">Back to the demo</a></p>
+</main>
+<script type="module">
+import { clean, savedSetup } from "./ask-rules.js";
+const s = clean(savedSetup());
+document.getElementById("title").textContent = `Thanks for choosing ${s.shop}, ${s.name}.`;
+document.getElementById("go").onclick = () => { document.getElementById("note").textContent = "This is a sample. On your real page, this button opens your shop's Google review form."; };
+</script>
+</body>
+</html>

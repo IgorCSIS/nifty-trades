@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Ask for contractors | Nifty Studio</title>
+<meta name="description" content="Finish a job and every customer gets one honest review ask, one reminder and a thank-you, in your words and inside Google's rules. Try it with your shop. Installed for $750.">
+<meta name="author" content="Igor Lima">
+<meta name="theme-color" content="#071811">
+<link rel="canonical" href="https://igorcsis.github.io/review-ask/">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<meta property="og:title" content="Good work deserves to be asked about.">
+<meta property="og:description" content="Put your shop in it, finish a job, and play the customer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://igorcsis.github.io/review-ask/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the tool</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/mark.svg" alt="" width="44" height="44"><span>Review Ask</span></a>
+  <nav aria-label="Page"><a href="#rules">Google’s rules</a><a href="#price">Price</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></nav>
+  <a class="key" href="#try"><span>Try it</span></a>
+</header>
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.webp" alt="" width="2000" height="1125" fetchpriority="high">
+    <div class="hero-text">
+      <h1>Ask once. Ask well.</h1>
+      <p>You finish the job. Your customer gets one honest ask for a Google review, one reminder if it got buried, and a thank-you. Then it stops.</p>
+      <a class="key small" href="#try"><span>Try it with your shop</span></a>
+    </div>
+  </section>
+
+  <section class="try scene" id="try" aria-labelledby="try-h">
+    <h2 id="try-h">Finish a job. You play the customer.</h2>
+    <div class="stage" id="stage">
+      <picture class="off"><img class="room" src="img/stage-off.webp" alt="" width="2560" height="1314"></picture>
+      <picture class="on full" aria-hidden="true"><img class="room" src="img/stage-on.webp" alt="" width="2560" height="1314"></picture>
+      <picture class="on sweep" aria-hidden="true"><img class="room" src="img/stage-on.webp" alt="" width="2560" height="1314"></picture>
+      <p class="day" id="day">Day 0</p>
+      <button class="key" id="run" type="button"><span>Mark the job done</span></button>
+      <div class="phone left"><div class="screen" id="screen">
+        <div class="bar"><b id="from">East County Comfort</b><small id="kind">Text message</small></div>
+        <div class="thread" id="thread" tabindex="0" role="log" aria-label="What the customer gets"></div>
+        <div class="dock" id="dock" hidden><button type="button" id="stop">Reply STOP</button></div>
+        <div class="page" id="page" hidden></div></div></div>
+      <ol class="tablet" id="steps">
+        <li data-step="done"><b>Job done</b><small></small></li>
+        <li data-step="ask"><b>The ask</b><small></small></li>
+        <li data-step="reminder"><b>One reminder</b><small></small></li>
+        <li data-step="tap"><b>They tap</b><small></small></li>
+        <li data-step="thanks"><b>Thank-you</b><small></small></li>
+      </ol>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="setup" aria-label="Your wording">
+    <form class="plate" id="setup" autocomplete="off"><fieldset>
+      <legend>Make it sound like you</legend>
+      <div class="three">
+        <label class="f">Your shop<input class="slot" id="shop" name="shop" maxlength="40" value="East County Comfort"></label>
+        <label class="f">The job<input class="slot" id="job" name="job" maxlength="40" value="AC repair"></label>
+        <label class="f">Customer’s first name<input class="slot" id="name" name="name" maxlength="20" value="Maria"></label></div>
+      <div><p class="lab" id="l-ch">Send it by</p><div class="pick" role="radiogroup" aria-labelledby="l-ch">
+        <label><input type="radio" name="channel" value="text" checked><span>Text</span></label>
+        <label><input type="radio" name="channel" value="email"><span>Email</span></label></div></div>
+      <div><p class="lab" id="l-tap">When it plays by itself, they tap</p><div class="pick p3" role="radiogroup" aria-labelledby="l-tap">
+        <label><input type="radio" name="tap" value="first"><span>Right away</span></label>
+        <label><input type="radio" name="tap" value="reminder" checked><span>After a nudge</span></label>
+        <label><input type="radio" name="tap" value="never"><span>Never</span></label></div></div>
+      <div class="wide"><p class="lab" id="l-part">Message to edit</p><div class="pick p3" role="radiogroup" aria-labelledby="l-part">
+        <label><input type="radio" name="part" value="ask" checked><span>The ask</span></label>
+        <label><input type="radio" name="part" value="reminder"><span>Reminder</span></label>
+        <label><input type="radio" name="part" value="thanks"><span>Thank-you</span></label></div></div>
+      <label class="f wide" id="subject-row" hidden>Subject<input class="slot" id="subject" maxlength="120"></label>
+      <div class="f wide"><label for="wording">What it says</label>
+        <textarea class="slot" id="wording" rows="6" aria-describedby="meter hint"></textarea>
+        <p id="meter" class="meter" role="status"></p>
+        <p id="hint" class="hint">{first_name}, {company}, {job} and {review_link} fill themselves in.</p></div>
+      <div class="wide row"><button class="key small" id="run-low" type="button"><span>Play it for me</span></button>
+        <button class="plain" id="copy" type="button">Copy this message</button><button class="plain" id="reset" type="button">Put the wording back</button><a class="plain" href="ask.html">See the page they land on</a></div>
+    </fieldset></form>
+  </section>
+
+  <section class="install" id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">It stays inside Google’s rules, even if you forget them.</h2>
+    <ol>
+      <li><h3>Everyone gets the same ask</h3><p>Checking who is happy first is called review gating, and Google does not allow it. There is no switch for it here.</p></li>
+      <li><h3>Nothing is traded for a review</h3><p>Type “gift card” or “5-star” into the message above. It will stop you before a customer ever sees it.</p></li>
+      <li><h3>It sits on top of what you have</h3><p>Jobber and Housecall Pro stay your system for jobs and invoices. I set up your page, your wording and your real Google link.</p></li>
+    </ol>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-h">
+    <h2 id="price-h">One price. Half to start, half when it is live.</h2>
+    <div class="offers">
+      <article><h3>Review Ask</h3><p class="amount">$750 <small>one time</small></p>
+        <ul><li>The ask, one reminder and a thank-you</li><li>Your own page with your real Google link</li><li>Text and email wording that follows the rules</li></ul>
+        <a class="key small" href="mailto:niftystudiodesigns@gmail.com?subject=Review%20Ask%20(%24750)"><span>Get Review Ask</span></a></article>
+      <article><h3>With Instant Lead Response</h3><p class="amount">$1,800 <small>one time</small></p>
+        <ul><li>Everything in Review Ask</li><li>Missed calls get a text back in seconds</li><li>$200 less than buying them apart</li></ul>
+        <a class="key small" href="mailto:niftystudiodesigns@gmail.com?subject=Instant%20Lead%20Response%20%2B%20Review%20Ask%20(%241%2C800)"><span>Get both</span></a></article>
+    </div>
+    <p class="terms">You cover your own text messaging usage, and Jobber or Housecall Pro if you use them. The buttons open an email to <a href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>.</p>
+    <h3 class="after">Want it looked after once it is live?</h3>
+    <div class="plans">
+      <div><b>Care</b><strong>$149 a month</strong><p>Monitoring, fixes if something breaks, and up to 30 minutes of small edits.</p></div>
+      <div><b>Growth, the one I suggest</b><strong>$349 a month</strong><p>Everything in Care, and up to 2 hours: photos, reviews, a seasonal promo, listing upkeep and a short monthly report.</p></div>
+      <div><b>Partner</b><strong>$749 a month</strong><p>Everything in Growth, and up to 5 hours: a new page or an automation improvement each month, and priority replies.</p></div>
+    </div>
+    <p class="terms">Every plan is optional and month to month. Unused time does not roll over, and bigger jobs get their own fixed quote.</p>
+  </section>
+</main>
+<footer><p>Built by Igor Lima in El Cajon, for East County trades. The people and messages here are samples.</p><p><a href="https://niftytrades.pages.dev/">All four trade tools</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></p></footer>
+<noscript><p class="terms">The demo needs JavaScript. The prices on this page do not.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

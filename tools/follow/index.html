@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A1342" />
+
+    <title>Same-day lead follow-ups for contractors | Free text + email drafts</title>
+    <meta
+      name="description"
+      content="Upload a CSV of sales leads and get a ready-to-send text and email for each one. Free, runs in your browser, no account and nothing uploaded."
+    />
+    <meta name="author" content="Igor Lima" />
+    <link rel="canonical" href="https://igorcsis.github.io/lead-followup/" />
+
+    <!--
+      Absolute URLs on purpose. Scrapers do not resolve relative paths, and the
+      Vite base of /lead-followup/ makes that easy to get wrong.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lead Follow-up" />
+    <meta property="og:title" content="Lead Follow-up: CSV of leads in, texts and emails out" />
+    <meta
+      property="og:description"
+      content="Free browser tool that turns a CSV of sales leads into ready-to-send SMS and email follow-ups. Nothing is uploaded. There is a command line version too."
+    />
+    <meta property="og:url" content="https://igorcsis.github.io/lead-followup/" />
+    <meta property="og:image" content="https://igorcsis.github.io/lead-followup/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Every lead gets an answer today. A cobalt and cream envelope, the Lead Follow-up mark."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lead Follow-up: CSV of leads in, texts and emails out" />
+    <meta
+      name="twitter:description"
+      content="Free browser tool that turns a CSV of sales leads into ready-to-send SMS and email follow-ups. Nothing is uploaded. There is a command line version too."
+    />
+    <meta name="twitter:image" content="https://igorcsis.github.io/lead-followup/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Lead Follow-up",
+        "url": "https://igorcsis.github.io/lead-followup/",
+        "description": "A free browser tool that turns a CSV of sales leads into ready-to-send SMS and email follow-up drafts, urgent leads first. The file is parsed in the browser and never uploaded.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Runs in any modern browser.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Igor Lima",
+          "url": "https://niftystudio.pages.dev/"
+        },
+        "sameAs": "https://github.com/IgorCSIS/lead-followup",
+        "featureList": [
+          "Parses a lead CSV in the browser with loose header matching",
+          "Writes one SMS and one email draft per lead",
+          "Sorts leads whose timeline is urgent to the top",
+          "Copies any draft to the clipboard in one click",
+          "Rewrites every draft from your own company name, owner and phone",
+          "Optional read from a Google Sheet your website form fills in",
+          "Matching Python command line version"
+        ],
+        "image": "https://igorcsis.github.io/lead-followup/og-image.png"
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Bzn8Y5_2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C6qfY-UJ.css">
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the tool</a>
+    <header class="top">
+      <a class="brand" href="#top"><img src="./favicon.svg" alt="" width="44" height="44" />Lead Follow-up</a>
+      <nav aria-label="Main"><a href="#sheet">Connect a sheet</a><a href="#facts">What it won’t do</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></nav>
+      <a class="key" href="#desk"><span>Try it</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="./assets/hero-vQUSUHTI.webp" alt="" width="2000" height="1125" fetchpriority="high" />
+        <div>
+          <h1>Every lead gets an answer today.</h1>
+          <p>Open your lead list. Each person gets a text and an email written for their job, with the urgent ones on top. You read them, fix anything, and send.</p>
+          <a class="key" href="#desk"><span>Try it with your list</span></a>
+        </div>
+      </section>
+
+      <section class="desk scene" id="desk">
+        <div class="lead">
+          <div><h2>Open a list. The replies are written.</h2><p class="status" id="status" role="status"></p></div>
+          <div class="feed">
+            <button class="text" id="paste-open" type="button" aria-expanded="false" aria-controls="paste">Paste a list</button>
+            <button class="text" id="use-sample" type="button">Use the sample leads</button>
+            <label class="key" id="drop"><input id="file" type="file" accept=".csv,text/csv" /><span>Open your lead list</span></label>
+          </div>
+        </div>
+        <form class="paste" id="paste" hidden>
+          <label for="paste-box">Copy the rows from your spreadsheet, with the column names on top</label>
+          <textarea class="slot" id="paste-box" rows="6" spellcheck="false"></textarea>
+          <button class="key small" type="submit"><span>Draft the replies</span></button>
+        </form>
+        <ol class="low" id="low"></ol>
+        <div class="stage" id="stage">
+          <img class="room" src="./assets/desk-C0KBVid9.webp" alt="" width="2560" height="1314" />
+          <ol class="rack" id="rack"></ol>
+          <div class="letter">
+            <div class="to"><strong id="to-name"></strong><span id="to-meta"></span></div>
+            <div class="tabs" role="tablist" aria-label="Which reply">
+              <button type="button" role="tab" id="tab-sms" aria-controls="draft" data-kind="sms">Text</button>
+              <button type="button" role="tab" id="tab-email" aria-controls="draft" data-kind="email">Email</button>
+            </div>
+            <input id="subject" type="text" aria-label="Email subject" spellcheck="true" />
+            <textarea id="draft" aria-label="Reply" spellcheck="true"></textarea>
+            <div class="ask" id="ask"></div>
+            <p class="foot"><span class="count" id="count"></span><a id="send" href="#desk">Open in Messages</a></p>
+          </div>
+          <button class="key" id="copy" type="button"><span>Copy the text</span></button>
+        </div>
+        <div class="acts">
+          <span class="pager" id="pager"><button type="button" id="prev" aria-label="Earlier leads">Back</button><span id="page"></span><button type="button" id="next" aria-label="More leads">More</button></span>
+          <label class="only"><input type="checkbox" id="urgent" />Only the ones to answer today</label>
+          <button class="text" id="undo" type="button" hidden>Undo my edits</button>
+          <button class="text" id="export" type="button">Download every reply</button>
+        </div>
+      </section>
+
+      <section class="signing">
+        <fieldset class="sign plate">
+          <legend>Sign them as you</legend>
+          <label>Your name<input class="slot" id="f-owner" data-business="ownerName" type="text" maxlength="40" autocomplete="given-name" /></label>
+          <label>Company<input class="slot" id="f-company" data-business="companyName" type="text" maxlength="60" autocomplete="organization" /></label>
+          <label>Callback number<input class="slot" id="f-phone" data-business="phone" type="tel" maxlength="30" autocomplete="tel" /></label>
+        </fieldset>
+      </section>
+
+      <section class="sheet" id="sheet">
+        <div>
+          <h2>Skip the file. Read the sheet.</h2>
+          <p>If your website form fills a Google Sheet, connect it once and this morning's leads are drafted when you open the page. It runs in your own Google account and it is free. <a href="https://github.com/IgorCSIS/lead-followup/blob/main/tools/sheet-endpoint/README.md">The six setup steps</a></p>
+        </div>
+        <form id="sheet-form">
+          <label for="sheet-url">Your sheet's web app address</label>
+          <input class="slot" id="sheet-url" type="url" spellcheck="false" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec?key=..." />
+          <div class="row">
+            <button class="key small" id="sheet-connect" type="submit"><span>Connect it</span></button>
+            <button class="text" id="sheet-off" type="button" hidden>Disconnect</button>
+          </div>
+          <p id="sheet-note" role="status">The address holds a read key, so it stays in this browser only.</p>
+        </form>
+      </section>
+
+      <section class="facts" id="facts">
+        <h2>It writes. You send.</h2>
+        <ul>
+          <li><h3>Messy columns are fine</h3><p>“Best number to reach you” and “cell” both end up as the phone number.</p></li>
+          <li><h3>Your list stays put</h3><p>The file is read in this browser. It is never uploaded, and there is no account.</p></li>
+          <li><h3>Nothing goes out by itself</h3><p>Every reply waits for you to read it, copy it and send it from your own phone or inbox.</p></li>
+        </ul>
+        <p class="ask">Want new website leads answered without you? That is <a href="https://niftystudio.pages.dev/">Instant Lead Response from Nifty Studio</a>.</p>
+      </section>
+    </main>
+
+    <footer><p>Built by Igor Lima in El Cajon. The sample leads are made up.</p><p><a href="https://github.com/IgorCSIS/lead-followup">Source, and a command line version</a></p></footer>
+    <noscript><p class="noscript">This tool runs in your browser, so it needs JavaScript turned on.</p></noscript>
+  </body>
+</html>

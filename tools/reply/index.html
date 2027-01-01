@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Lead Response for contractors | Nifty Studio</title>
+<meta name="description" content="Missed a call on a job? See your own shop text the customer back in 8 seconds and send you the details in 12. Installed on top of Jobber or Housecall Pro for $1,250.">
+<meta name="author" content="Igor Lima">
+<meta name="theme-color" content="#120C07">
+<link rel="canonical" href="https://igorcsis.github.io/instant-lead-response/">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<meta property="og:title" content="Answered in 8 seconds, while you were on a roof.">
+<meta property="og:description" content="Put your own shop in it and watch a missed call get answered.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://igorcsis.github.io/instant-lead-response/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the tool</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/mark.svg" alt="" width="44" height="44"><span>Instant Lead Response</span></a>
+  <nav aria-label="Page"><a href="#install">How it installs</a><a href="#price">Price</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></nav>
+  <a class="key" href="#try"><span>Try it</span></a>
+</header>
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.webp" alt="" width="2000" height="1125" fetchpriority="high">
+    <div class="hero-text">
+      <h1>Answered in 8 seconds, while you were on a roof.</h1>
+      <p>A customer calls and you can’t pick up. They get a text from your shop before they dial the next one, and the job lands on your phone.</p>
+      <a class="key small" href="#try"><span>Try it with your shop</span></a>
+    </div>
+  </section>
+
+  <section class="try scene" id="try" aria-labelledby="try-h">
+    <h2 id="try-h">Miss a call. Watch what happens.</h2>
+    <div class="stage" id="stage" data-show="customer">
+      <picture class="off"><img class="room" src="img/stage-off.webp" alt="" width="2560" height="1314"></picture>
+      <picture class="on full" aria-hidden="true"><img class="room" src="img/stage-on.webp" alt="" width="2560" height="1314"></picture>
+      <picture class="on sweep" aria-hidden="true"><img class="room" src="img/stage-on.webp" alt="" width="2560" height="1314"></picture>
+      <p class="count" aria-hidden="true"><b id="count">0</b> seconds</p>
+      <button class="key" id="run" type="button"><span>Ring the shop</span></button>
+      <div class="sides" role="group" aria-label="Which phone to show"><button type="button" data-side="customer" aria-pressed="true">Customer’s phone</button><button type="button" data-side="owner" aria-pressed="false">Your phone</button></div>
+      <div class="phone left"><div class="screen">
+        <div class="bar"><b id="customer-shop">East County Comfort</b><small>Text message</small></div>
+        <div class="thread" id="customer-thread"></div></div></div>
+      <div class="phone right"><div class="screen lock">
+        <p class="clock"><small id="lock-day">Monday</small><b id="lock-time">9:12</b></p>
+        <div class="thread" id="owner-thread"></div><p class="foot-note">Your phone, on the job</p></div></div>
+    </div>
+    <div class="status"><p id="status" role="status">Press the button and count with it.</p>
+    <ol class="marks" id="marks"><li><b>0 s</b> Lead comes in</li><li><b>8 s</b> Customer gets a text</li><li><b>12 s</b> You get the details</li></ol></div>
+  </section>
+
+  <section class="setup" aria-label="Your shop">
+
+    <form class="plate" id="setup" autocomplete="off"><fieldset>
+      <legend>Put your shop in it</legend>
+      <div class="pick" role="radiogroup" aria-label="How the lead comes in">
+        <label><input type="radio" name="source" value="call" checked><span>Missed call</span></label>
+        <label><input type="radio" name="source" value="form"><span>Website form</span></label></div>
+      <div class="pick" role="radiogroup" aria-label="How urgent it is">
+        <label><input type="radio" name="urgency" value="Emergency" checked><span>Emergency</span></label>
+        <label><input type="radio" name="urgency" value="Flexible"><span>Flexible</span></label></div>
+      <label class="f">Your shop<input class="slot" id="shop" name="shop" maxlength="40" value="East County Comfort"></label>
+      <label class="f">What is the customer calling about?<input class="slot" id="job" name="job" maxlength="48" value="AC not cooling"></label>
+      <label class="f">Customer’s first name<input class="slot" id="name" name="name" maxlength="20" value="Maria"></label>
+      <label class="f">Town<input class="slot" id="town" name="town" maxlength="28" value="El Cajon"></label>
+      <div class="f wide"><label for="wording">The text they get, in your words</label>
+        <textarea class="slot" id="wording" rows="4" maxlength="480" aria-describedby="meter hint"></textarea>
+        <p id="meter" class="meter"></p>
+        <p id="hint" class="hint">{shop}, {name}, {job} and {town} fill themselves in. On a missed call you only have a number, so leave the name out.</p></div>
+      <div class="wide row"><button class="key small" id="run-low" type="button"><span>Ring it with these</span></button>
+        <button class="plain" id="copy" type="button">Copy this text</button><button class="plain" id="reset" type="button">Put the wording back</button></div>
+    </fieldset></form>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">This page is a demo. The real one runs on your number.</h2>
+    <ol>
+      <li><h3>We write your texts</h3><p>Your shop, your jobs, your words. It sits on top of Jobber or Housecall Pro, and they stay your system for scheduling and invoices.</p></li>
+      <li><h3>The carriers approve you</h3><p>US carriers make every business register before it can text customers. I handle the forms. Approval takes days, not minutes.</p></li>
+      <li><h3>It goes live and we test it</h3><p>You call your own shop, let it ring out, and watch the text arrive. The second half is due then, not before.</p></li>
+    </ol>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-h">
+    <h2 id="price-h">One price. Half to start, half when it is live.</h2>
+    <div class="offers">
+      <article><h3>Instant Lead Response</h3><p class="amount">$1,250 <small>one time</small></p>
+        <ul><li>Missed-call text-back</li><li>One qualifying question on your form</li><li>Name, job, city and urgency on your phone</li></ul>
+        <a class="key small" href="mailto:niftystudiodesigns@gmail.com?subject=Instant%20Lead%20Response%20(%241%2C250)"><span>Get lead response</span></a></article>
+      <article><h3>With Review Ask</h3><p class="amount">$1,800 <small>one time</small></p>
+        <ul><li>Everything in Instant Lead Response</li><li>One polite review ask when a job is done</li><li>$200 less than buying them apart</li></ul>
+        <a class="key small" href="mailto:niftystudiodesigns@gmail.com?subject=Instant%20Lead%20Response%20%2B%20Review%20Ask%20(%241%2C800)"><span>Get both</span></a></article>
+    </div>
+    <p class="terms">You cover your own text messaging usage, and Jobber or Housecall Pro if you use them. The buttons open an email to <a href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>.</p>
+    <h3 class="after">Want it looked after once it is live?</h3>
+    <div class="plans">
+      <div><b>Care</b><strong>$149 a month</strong><p>Monitoring, fixes if something breaks, and up to 30 minutes of small edits.</p></div>
+      <div><b>Growth, the one I suggest</b><strong>$349 a month</strong><p>Everything in Care, and up to 2 hours: photos, reviews, a seasonal promo, listing upkeep and a short monthly report.</p></div>
+      <div><b>Partner</b><strong>$749 a month</strong><p>Everything in Growth, and up to 5 hours: a new page or an automation improvement each month, and priority replies.</p></div>
+    </div>
+    <p class="terms">Every plan is optional and month to month. Unused time does not roll over, and bigger jobs get their own fixed quote.</p>
+  </section>
+</main>
+<footer><p>Built by Igor Lima in El Cajon, for East County trades. The people and messages here are samples.</p><p><a href="https://niftytrades.pages.dev/">All four trade tools</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></p></footer>
+<noscript><p class="terms">The demo needs JavaScript. The prices on this page do not.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

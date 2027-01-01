@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Ahead of everything that loads, behind only the charset: a policy that
+      arrives after the first script tag has already lost. The charset goes
+      first because it has to land inside the first 1024 bytes to be sniffed,
+      and this comment is long enough to push it past that.
+
+      default-src 'none' means anything not named below is refused, so a
+      tracker or a CDN link pasted in later fails loudly in the console
+      instead of quietly working.
+
+      connect-src 'none' is the one that matters most here. This page talks to
+      nothing. A list you open is read in the browser and the arithmetic happens
+      in the browser, so there is no endpoint for a cost figure to leak to, and
+      the policy makes that a rule rather than a promise.
+
+      frame-ancestors cannot be set from a meta tag, only from a response
+      header, and GitHub Pages does not let you set headers. Noted in the
+      README rather than pretended away.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#E6DAC6" />
+
+    <title>Job Cost Odd-One-Out: find the job cost line that does not match</title>
+    <meta
+      name="description"
+      content="Open a list of closed jobs and see which cost line does not fit the rest. For HVAC and plumbing shops in East County San Diego. The list is read in your browser and never uploaded."
+    />
+    <meta name="author" content="Igor Lima" />
+    <link rel="canonical" href="https://igorcsis.github.io/job-cost-odd-one-out/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Job Cost Odd-One-Out" />
+    <meta property="og:title" content="Which job cost line does not match?" />
+    <meta
+      property="og:description"
+      content="Open your closed jobs from a spreadsheet and get the odd line back, with the reason."
+    />
+    <meta property="og:url" content="https://igorcsis.github.io/job-cost-odd-one-out/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://igorcsis.github.io/job-cost-odd-one-out/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="./assets/index-D7u3QL1H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDTtVwcl.css">
+  </head>
+
+  <body>
+    <a class="skip" href="#bench">Skip to the tool</a>
+    <header class="top">
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="44" height="44" /><span>Job Cost <b>Odd-One-Out</b></span></a>
+      <nav aria-label="Main"><a href="#how">How it decides</a><a href="https://niftystudio.pages.dev/">Nifty Studio</a></nav>
+      <a class="key" href="#bench"><span>Try it</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="./assets/hero-CMwBxyfv.webp" alt="" width="2000" height="1125" fetchpriority="high" />
+        <div>
+          <h1>One job is not like the others.</h1>
+          <p>Open your closed jobs. It lines them up, slides out the one that does not fit, and tells you which cost did it.</p>
+          <a class="key" href="#bench"><span>Try it with your jobs</span></a>
+        </div>
+      </section>
+
+      <section class="bench scene" id="bench">
+        <div class="lead">
+          <div><h2>Line them up. One slides out.</h2><p class="status" id="status" role="status"></p></div>
+          <div class="feed">
+            <button class="text" id="paste-open" type="button" aria-expanded="false" aria-controls="paste">Paste a list</button>
+            <button class="text" id="use-sample" type="button">Use made-up jobs</button>
+            <label class="key"><input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" /><span>Open your job list</span></label>
+          </div>
+        </div>
+        <form class="paste" id="paste" hidden>
+          <label for="paste-box">Copy the rows from your spreadsheet, with the column names on top</label>
+          <textarea class="slot" id="paste-box" rows="6" spellcheck="false"></textarea>
+          <button class="key small" type="submit"><span>Line these up</span></button>
+        </form>
+        <div class="stage" id="stage">
+          <picture><img class="room" src="./assets/bars-in-Ddj7MtGl.webp" alt="" width="2560" height="1314" /></picture>
+          <picture class="red" aria-hidden="true"><img class="room" src="./assets/bars-out-DtNzeeKz.webp" alt="" width="2560" height="1314" /></picture>
+          <div class="bars" id="bars" role="table" aria-label="Closed jobs"></div>
+          <div class="slab" id="slab" aria-live="polite"></div>
+          <button class="key" id="find" type="button"><span>Find the odd one</span></button>
+        </div>
+        <div class="acts">
+          <span class="pager" id="pager"><button type="button" id="prev" aria-label="Earlier jobs">Back</button><span id="page"></span><button type="button" id="next" aria-label="More jobs">More</button></span>
+          <fieldset><legend>Compare</legend><div id="chips"></div></fieldset>
+        </div>
+      </section>
+      <section class="after">
+        <div class="why" id="why" hidden><p id="odd"></p><p id="twice"></p><button class="text" id="copy" type="button">Copy this</button></div>
+      </section>
+
+      <section class="how" id="how">
+        <h2>Three steps you could check by hand.</h2>
+        <ol>
+          <li><h3>Find the middle</h3><p>Each column gets its own middle job and its own usual scatter, so hours and dollars can sit side by side.</p></li>
+          <li><h3>Count a cost once</h3><p>Materials off the job sheet and parts off the invoice are often one cost written twice. Left alone, they hide the odd line.</p></li>
+          <li><h3>Measure the gap</h3><p>The job farthest from the middle slides out, but only past 3.5 times the usual scatter. Closer than that, it tells you nothing is out of line.</p></li>
+        </ol>
+        <p class="note">Odd does not mean wrong. It may be a typo, a big equipment run or a second permit, and you are the one who knows. Keep installs and small repairs on separate lists, or the biggest job will always stand out.</p>
+      </section>
+    </main>
+
+    <footer><p>Built by Igor Lima in El Cajon. Your list is read in this browser and never uploaded.</p><p><a href="https://github.com/IgorCSIS/job-cost-odd-one-out">Source</a></p></footer>
+    <noscript><p class="noscript">This tool runs in your browser, so it needs JavaScript turned on.</p></noscript>
+  </body>
+</html>
