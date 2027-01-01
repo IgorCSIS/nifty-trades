@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6E4B30">
+  <title>Lead replies, follow-ups and reviews for contractors | Nifty Studio</title>
+  <meta name="description" content="Four tools for East County contractors: answer the missed call, follow up, ask for the review and check the books. Works alongside Jobber or Housecall Pro.">
+  <meta name="author" content="Igor Lima">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nifty Studio">
+  <meta property="og:title" content="Answered in 8 seconds, while you were on a roof.">
+  <meta property="og:description" content="Four tools for contractors, from the first missed call to the closed books. Try all four.">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://niftytrades.pages.dev/">
+  <meta property="og:url" content="https://niftytrades.pages.dev/">
+  <meta property="og:image" content="https://niftytrades.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/caprasimo.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tools</a>
+
+<header class="top">
+  <a class="brand" href="#main"><b>Nifty Studio</b><span>for the trades</span></a>
+  <nav class="rail" aria-label="The four tools">
+    <a class="nk" href="#reply"><img src="assets/shop/ic-reply.webp" alt="" width="200" height="200"><span>Reply</span></a>
+    <a class="nk" href="#follow-up"><img src="assets/shop/ic-follow.webp" alt="" width="200" height="200"><span>Follow up</span></a>
+    <a class="nk" href="#review"><img src="assets/shop/ic-review.webp" alt="" width="200" height="200"><span>Review</span></a>
+    <a class="nk" href="#books"><img src="assets/shop/ic-books.webp" alt="" width="200" height="200"><span>Books</span></a>
+  </nav>
+  <div class="top-end">
+    <a class="nk top-price" href="#prices"><img src="assets/shop/ic-prices.webp" alt="" width="200" height="200"><span>Prices</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <picture class="hero-pic">
+      <source media="(max-width: 860px)" type="image/avif" srcset="assets/hero-phone.avif">
+      <source media="(max-width: 860px)" type="image/webp" srcset="assets/hero-phone.webp">
+      <source type="image/avif" srcset="assets/hero-wide.avif">
+      <img src="assets/hero-wide.webp" width="2400" height="1350" fetchpriority="high" alt="An oak workbench with a phone, a rack of job cards, a brass star and a navy ledger on it.">
+    </picture>
+    <div class="spots" aria-hidden="true">
+      <a href="#reply" tabindex="-1" style="left:51%;top:24%;width:7%;height:26%"><span>Reply</span></a>
+      <a href="#follow-up" tabindex="-1" style="left:58%;top:40%;width:12%;height:23%"><span>Follow up</span></a>
+      <a href="#review" tabindex="-1" style="left:74%;top:32%;width:10%;height:20%"><span>Review</span></a>
+      <a href="#books" tabindex="-1" style="left:71%;top:54.5%;width:17%;height:17%"><span>Books</span></a>
+    </div>
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1>Answered in 8&nbsp;seconds, while you were on a roof.</h1>
+      <p>Four tools that follow one job, from the first missed call to the closed books. Try all four here. The people and messages are samples, and nothing is sent.</p>
+      <div class="actions">
+        <a class="obj obj-bell" href="#reply-demo" data-object data-run-lead><span class="obj-body"><img src="assets/buttons/bell-off.webp" alt="" width="739" height="217"><img class="on" src="assets/buttons/bell-on.webp" alt="" width="739" height="217"><span class="obj-label">Send a test lead</span></span></a>
+        <a class="obj obj-pencil" href="#prices" data-object><span class="obj-line" aria-hidden="true"></span><span class="obj-body"><img src="assets/buttons/pencil.webp" alt="" width="867" height="178"><span class="obj-label">See the prices</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Instant Lead Response -->
+  <section class="place place-wall reply" id="reply" aria-labelledby="reply-h">
+    <div class="inner"><div class="step-head">
+      <p class="when">Monday, 9:12 in the morning</p>
+      <h2 id="reply-h">The lead gets a text back while you are still on the job.</h2>
+      <p class="lede">You are up a ladder and the phone rings out. The customer hears from your shop before they dial the next one, and you get the details in one text.</p>
+    </div>
+
+    <div class="reply-stage" id="reply-demo">
+      <span class="shelf" aria-hidden="true"></span>
+      <figure class="device-wrap">
+        <figcaption>What the customer sees</figcaption>
+        <div class="phone"><img src="assets/shop/phone.webp" alt="" width="960" height="1680" loading="lazy"><div class="screen">
+          <div class="screen-bar"><b>East County Comfort</b><span>Text message</span></div>
+          <div class="thread" id="customer-thread"></div>
+        </div></div>
+      </figure>
+
+      <div class="clock-col">
+        <fieldset class="pick" id="lead-source">
+          <legend>The lead comes in from</legend>
+          <div class="keys">
+            <label><input type="radio" name="source" value="call" checked><span>Missed call</span></label>
+            <label><input type="radio" name="source" value="form"><span>Website form</span></label>
+          </div>
+        </fieldset>
+        <div class="shop-clock" aria-hidden="true"><img src="assets/shop/clock.webp" alt="" width="960" height="960" loading="lazy"><span class="hand" id="lead-hand"><img src="assets/shop/hand.webp" alt="" width="760" height="760" loading="lazy"></span><p class="clock"><span id="lead-clock">0</span><small>seconds</small></p></div>
+        <ol class="marks sign" id="lead-marks">
+          <li data-mark="received"><b>0 s</b><span>Lead comes in</span></li>
+          <li data-mark="reply"><b>8 s</b><span>Customer gets a text</span></li>
+          <li data-mark="notify"><b>12 s</b><span>You get the details</span></li>
+        </ol>
+        <button class="obj obj-bell" type="button" id="run-lead" data-object><span class="obj-body"><img src="assets/buttons/bell-off.webp" alt="" width="739" height="217" loading="lazy"><img class="on" src="assets/buttons/bell-on.webp" alt="" width="739" height="217" loading="lazy"><span class="obj-label">Ring the shop</span></span></button>
+        <p class="status" role="status" id="lead-status">It runs in real time and takes 12 seconds.</p>
+      </div>
+
+      <figure class="device-wrap">
+        <figcaption>What you see on the roof</figcaption>
+        <div class="phone"><img src="assets/shop/phone.webp" alt="" width="960" height="1680" loading="lazy"><div class="screen screen-lock">
+          <div class="lock-time" aria-hidden="true"><span>Monday</span><b id="lock-time">9:12</b></div>
+          <div class="thread" id="owner-thread"></div>
+        </div></div>
+      </figure>
+    </div>
+  </div>
+  </section>
+
+  <!-- 2. Lead Follow-up -->
+  <section class="place place-peg follow" id="follow-up" aria-labelledby="follow-h">
+    <div class="inner follow-grid"><div class="follow-side">
+      <div class="step-head">
+        <p class="when">Wednesday, still no booking</p>
+        <h2 id="follow-h">The quiet ones get a <span class="nb">follow-up</span> that knows their job.</h2>
+        <p class="lede">Pick a lead. The draft names the job, matches how soon they want it, and sounds like you wrote it.</p>
+      </div>
+      <div class="on-ledge"><img class="prop prop-cards" src="assets/objects/cards-front.webp" alt="" width="574" height="552" loading="lazy" data-prop></div>
+    </div>
+    <div class="follow-work">
+      <fieldset class="jobs" id="lead-cards"><legend class="sr">Pick a lead</legend></fieldset>
+      <div class="clipboard"><img class="clip" src="assets/shop/clip.webp" alt="" width="640" height="340" loading="lazy"><div class="sheet">
+        <div class="pad-top">
+          <fieldset class="pick pick-inline"><legend class="sr">Kind of message</legend>
+            <div class="ticks">
+              <label><input type="radio" name="kind" value="sms" checked><span>Text</span></label>
+              <label><input type="radio" name="kind" value="email"><span>Email</span></label>
+            </div>
+          </fieldset>
+          <span class="count" id="draft-count"></span>
+        </div>
+        <p class="draft-subject" id="draft-subject" hidden></p>
+        <p class="draft" id="draft"></p>
+        <div class="pad-names">
+          <label>Your first name<input id="owner-name" type="text" maxlength="24" value="Marcus" autocomplete="off"></label>
+          <label>Your company<input id="owner-company" type="text" maxlength="40" value="East County Comfort" autocomplete="off"></label>
+        </div>
+        <div class="pad-foot">
+          <button class="obj obj-pencil" type="button" id="copy-draft" data-object><span class="obj-line" aria-hidden="true"></span><span class="obj-body"><img src="assets/buttons/pencil.webp" alt="" width="867" height="178" loading="lazy"><span class="obj-label">Copy this draft</span></span></button>
+          <p class="status" role="status" id="copy-status">This one is free. <a href="https://igorcsis.github.io/lead-followup/">Use it with your own lead list</a>.</p>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 3. Review Ask -->
+  <section class="place place-sage review" id="review" aria-labelledby="review-h">
+    <div class="inner"><div class="review-top">
+      <div class="step-head">
+        <p class="when">Friday, job done</p>
+        <h2 id="review-h">Ask for the review while the good work is still fresh.</h2>
+        <p class="lede">Mark the job done and one polite ask goes out. If the link sits untouched for two days, they get one reminder, and then it stops.</p>
+        <div class="review-run">
+          <fieldset class="pick" id="review-job"><legend>Whose job is finished?</legend>
+            <div class="keys">
+              <label><input type="radio" name="rjob" value="0" checked><span>Maria</span></label>
+              <label><input type="radio" name="rjob" value="1"><span>Daniel</span></label>
+              <label><input type="radio" name="rjob" value="2"><span>Karen</span></label>
+            </div>
+          </fieldset>
+          <button class="obj obj-plate" type="button" id="run-review" data-object><span class="obj-body"><img src="assets/buttons/plate-body.webp" alt="" width="714" height="191" loading="lazy"><img class="spin" src="assets/buttons/plate-star.webp" alt="" width="714" height="191" loading="lazy"><span class="obj-label">Mark the job done</span></span></button>
+        </div>
+      </div>
+      <div class="on-ledge on-ledge-star"><img class="prop prop-star" src="assets/objects/star-front.webp" alt="" width="468" height="535" loading="lazy" data-prop id="big-star"></div>
+    </div>
+    <ol class="days" id="review-days"></ol>
+    <p class="status" role="status" id="review-status">Two days play out in about 11 seconds.</p></div>
+  </section>
+
+  <!-- 4. Job Cost Odd-One-Out -->
+  <section class="place place-desk books" id="books" aria-labelledby="books-h">
+    <div class="inner"><div class="open-book">
+      <div class="page-left">
+        <div class="step-head">
+          <p class="when">End of the month</p>
+          <h2 id="books-h">One job cost line does not fit. Find it before you close the books.</h2>
+          <p class="lede">Here are 24 closed jobs. Each dot is one job, set by what it cost you in hours, dollars or drive time.</p>
+        </div>
+        <div class="finding" id="finding" role="status"><h3>Can you spot it?</h3><p>One of these 24 jobs has a line that does not match the rest. Look along each row for the dot sitting on its own, or let the level find it.</p></div>
+        <div class="ledger-foot">
+          <button class="obj obj-level" type="button" id="find-odd" data-object><span class="obj-body"><img src="assets/buttons/level-body.webp" alt="" width="841" height="191" loading="lazy"><img class="bubble" src="assets/buttons/level-bubble.webp" alt="" width="841" height="191" loading="lazy"><span class="obj-label">Find the odd one</span></span></button>
+          <button class="nk nk-text" type="button" id="new-book">Try another month</button>
+        </div>
+      </div>
+      <div class="page-right">
+        <div id="chart" class="chart"></div>
+      </div>
+    </div>
+    <details class="table-wrap"><summary class="nk nk-text">See all 24 jobs as a table</summary><div class="sheet"><div class="table-scroll" tabindex="0" role="region" aria-label="All 24 sample jobs"><table id="jobs-table"></table></div></div></details></div>
+  </section>
+
+  <!-- Prices -->
+  <section class="place place-wall prices" id="prices" aria-labelledby="prices-h"><div class="inner">
+    <div class="prices-head">
+      <h2 id="prices-h">Two finished tools. One set price each.</h2>
+      <p class="lede">I install them on top of Jobber or Housecall Pro and hand you the keys.</p>
+    </div>
+    <div class="tickets">
+      <span class="shelf" aria-hidden="true"></span>
+      <article class="ticket">
+        <div class="stand"><img src="assets/objects/stand-reply.webp" alt="" width="968" height="814" loading="lazy"></div><div class="sign">
+        <h3>Instant Lead Response</h3>
+        <p class="price">$1,250 <small>one time</small></p>
+        <ul><li>Missed-call text-back</li><li>One qualifying question on your form</li><li>Name, job, city and urgency on your phone</li></ul>
+        <a class="obj obj-tag" data-object href="mailto:niftystudiodesigns@gmail.com?subject=Instant%20Lead%20Response%20(%241%2C250)"><span class="obj-body"><span class="swing"><img src="assets/buttons/tag-kraft.webp" alt="" width="688" height="217" loading="lazy"><span class="obj-label">Get lead response</span></span><img class="nail" src="assets/buttons/tag-nail.webp" alt="" width="688" height="217" loading="lazy"></span></a></div>
+      </article>
+      <article class="ticket ticket-both">
+        <div class="stand"><img src="assets/objects/stand-both.webp" alt="" width="1254" height="814" loading="lazy"></div><div class="sign sign-navy">
+        <h3>Both, installed together</h3>
+        <p class="price">$1,800 <small>one time</small></p>
+        <p class="hook">From the first call to the Google review. $200 less than buying them apart.</p>
+        <ul><li>Everything in Instant Lead Response</li><li>Everything in Review Ask</li><li>One install, one person to call</li></ul>
+        <a class="obj obj-tag obj-tag-terra" data-object href="mailto:niftystudiodesigns@gmail.com?subject=Instant%20Lead%20Response%20%2B%20Review%20Ask%20(%241%2C800)"><span class="obj-body"><span class="swing"><img src="assets/buttons/tag-terra.webp" alt="" width="688" height="217" loading="lazy"><span class="obj-label">Get both</span></span><img class="nail" src="assets/buttons/tag-nail.webp" alt="" width="688" height="217" loading="lazy"></span></a></div>
+      </article>
+      <article class="ticket">
+        <div class="stand"><img src="assets/objects/stand-review.webp" alt="" width="880" height="814" loading="lazy"></div><div class="sign">
+        <h3>Review Ask</h3>
+        <p class="price">$750 <small>one time</small></p>
+        <ul><li>Your branded page and real Google review link</li><li>Text and email in your wording</li><li>A reminder only if the link was never tapped</li></ul>
+        <a class="obj obj-tag" data-object href="mailto:niftystudiodesigns@gmail.com?subject=Review%20Ask%20(%24750)"><span class="obj-body"><span class="swing"><img src="assets/buttons/tag-kraft.webp" alt="" width="688" height="217" loading="lazy"><span class="obj-label">Get Review Ask</span></span><img class="nail" src="assets/buttons/tag-nail.webp" alt="" width="688" height="217" loading="lazy"></span></a></div>
+      </article>
+    </div>
+    <dl class="terms sign">
+      <div><dt>How you pay</dt><dd>Half to start. Half when it is live and sending, not before.</dd></div>
+      <div><dt>After that</dt><dd>Nothing you have to pay me. Support is optional at $149/mo, month to month.</dd></div>
+      <div><dt>Yours to cover</dt><dd>Your own text messaging usage, and Jobber or Housecall Pro if you use them.</dd></div>
+    </dl>
+    <p class="others">Lead Follow-up is free to use today. Want the job cost check run on your own books? <a href="mailto:niftystudiodesigns@gmail.com?subject=Job%20cost%20check">Ask me about it</a>.</p></div>
+  </section>
+
+  <section class="place place-cabinet asks" aria-labelledby="asks-h"><div class="inner">
+    <div class="asks-side"><h2 id="asks-h">Fair questions</h2>
+      <p>Pull a drawer. If yours is not in here, write to me and I will answer it myself.</p>
+      <a class="nk nk-text" href="mailto:niftystudiodesigns@gmail.com?subject=A%20question%20about%20the%20tools">Ask your own</a></div>
+    <div class="asks-list">
+      <details><summary>Do I have to leave Jobber or Housecall Pro?</summary><p>No. They stay your system for scheduling and invoices. These tools sit on top and handle the first reply and the review ask.</p></details>
+      <details><summary>Does the review ask follow Google’s rules?</summary><p>Yes. Every customer gets the same ask, nothing is offered in return, and the wording asks for an honest review, never a five-star one.</p></details>
+      <details><summary>What happens if the customer texts STOP?</summary><p>They stop getting texts. The review ask carries that line, and your messaging account honors it.</p></details>
+      <details><summary>What if I need something that is not here?</summary><p>Custom work starts as a price range, then you get a fixed quote in writing. <a href="https://niftystudio.pages.dev/#contact">Tell me about it at Nifty Studio</a>.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<footer class="foot">
+  <p><b>Built by Igor Lima</b> in El Cajon, for East County trades.</p>
+  <p><a href="https://niftystudio.pages.dev/">Nifty Studio</a><a href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a></p>
+</footer>
+<noscript><p class="noscript">The four samples need JavaScript. The prices and answers on this page do not.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
